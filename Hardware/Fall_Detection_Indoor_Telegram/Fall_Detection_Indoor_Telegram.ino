@@ -1,4 +1,3 @@
-
 #include <Wire.h>
 #include <math.h>
 #include <WiFi.h>
