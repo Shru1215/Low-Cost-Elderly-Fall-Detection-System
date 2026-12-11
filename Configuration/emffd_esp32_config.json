@@ -1,0 +1,19 @@
+{
+    "algorithm": "EMFFD",
+    "version": "esp32_mpu6050_v1",
+    "sensor": "MPU6050",
+    "sampling_rate_hz": 50,
+    "pre_samples": 64,
+    "post_samples": 128,
+    "stability_samples": 64,
+    "path1": {
+        "acceleration_threshold_g": null,
+        "orientation_threshold": 45
+    },
+    "path2": {
+        "acceleration_threshold_g": null,
+        "orientation_threshold": 35,
+        "post_event_std_threshold_g": null
+    },
+    "status": "hardware_calibration_pending"
+}

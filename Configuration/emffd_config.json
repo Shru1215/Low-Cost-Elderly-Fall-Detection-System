@@ -1,0 +1,16 @@
+{
+    "algorithm": "EMFFD",
+    "version": "offline_v1",
+    "path1": {
+        "acceleration_threshold": 600,
+        "orientation_threshold": 45
+    },
+    "path2": {
+        "acceleration_threshold": 1000,
+        "orientation_threshold": 35,
+        "post_event_std_threshold": 5
+    },
+    "sampling_rate_hz": 200,
+    "window_samples": 256,
+    "status": "experimental_offline_validated"
+}
