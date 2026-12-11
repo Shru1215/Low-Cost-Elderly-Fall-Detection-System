@@ -1,0 +1,16 @@
+Final SisFall Test Evaluation Report
+Model: Custom HistGradientBoostingClassifier
+Threshold: 0.67
+
+              precision    recall  f1-score   support
+
+      Normal     0.8475    0.9709    0.9050      7908
+        Fall     0.8918    0.5784    0.7017      3278
+
+    accuracy                         0.8559     11186
+   macro avg     0.8696    0.7747    0.8034     11186
+weighted avg     0.8605    0.8559    0.8454     11186
+
+Confusion Matrix:
+[[7678  230]
+ [1382 1896]]
