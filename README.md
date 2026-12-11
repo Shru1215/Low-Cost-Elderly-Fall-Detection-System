@@ -1,548 +1,355 @@
+
 # Low-Cost Fall Detection System for Elderly People
 
-## 1. Project Overview
+## Project Overview
 
-This project focuses on developing a low-cost wearable fall detection system for elderly people, especially those living alone. The main aim is to detect falls automatically and send emergency notifications with location information to caregivers.
+Falls are a major concern among elderly people, especially when they are alone and immediate assistance is not available. This project focuses on developing a low-cost, portable and wearable fall detection system that automatically detects falls and sends emergency alerts along with available location information to caregivers.
 
-Initially, different machine learning and deep learning algorithms were implemented and evaluated using the SisFall dataset. Based on the analysis of their performance and limitations, a customized fall detection algorithm called EMFFD was developed and further modified to obtain the Improved EMFFD algorithm.
+The project was carried out in two stages: software analysis using the SisFall dataset and real-time hardware implementation using ESP32 and MPU6050.
 
-The Improved EMFFD algorithm was implemented on an ESP32 microcontroller using an MPU6050 motion sensor for real-time fall detection.
+Initially, different machine learning algorithms were trained and evaluated. Based on the results and further analysis, the original EMFFD algorithm was studied and modified to develop the Improved EMFFD algorithm.
 
-Real-time sensor data was collected using Arduino IDE, PuTTY and Python-based serial data collection. The collected data was analysed to understand the differences between fall and normal activity patterns.
+The Improved EMFFD algorithm considers acceleration magnitude, orientation change, gyroscope peak magnitude and post-impact stability for fall detection.
 
-The system also includes hybrid location tracking using a NEO-6M GPS module and a smartphone application developed using MIT App Inventor. Emergency alerts are sent through Telegram along with available location information and Google Maps links.
+The final prototype combines fall detection, GPS and smartphone-based location tracking, Wi-Fi communication and Telegram emergency alerts.
 
-The project combines machine learning, deep learning, statistical analysis, custom algorithm development, embedded systems, IoT, sensor interfacing and wireless communication.
+This project contributes towards Sustainable Development Goal 3 (SDG 3) – Good Health and Well-Being.
 
-## 2. Problem Statement
+## Project Objectives
 
-Elderly people are at a higher risk of injuries due to falls. When a person falls while alone, immediate medical assistance may not be available.
+- To analyse fall and normal activity data using the SisFall dataset.
+- To implement and evaluate different machine learning algorithms.
+- To study the limitations of the original EMFFD algorithm.
+- To develop an Improved EMFFD algorithm using four motion parameters.
+- To collect and analyse real-time accelerometer and gyroscope data.
+- To implement the Improved EMFFD algorithm on ESP32.
+- To obtain indoor location using a smartphone application.
+- To obtain outdoor location using a GPS module.
+- To automatically select the available location source.
+- To send emergency alerts with location information through Telegram.
+- To develop a low-cost and portable wearable prototype.
 
-Detecting falls accurately is challenging because normal activities such as walking, sitting, standing and bending may produce sensor readings similar to actual falls.
+## Project Methodology
 
-Existing fall detection systems also face challenges such as false alarms, missed falls, high cost and limitations in indoor location tracking.
+The project was developed through the following stages:
 
-Therefore, a low-cost wearable system is required to distinguish falls from normal activities and automatically notify caregivers with location information.
+1. SisFall dataset collection and preprocessing.
+2. Participant-based dataset splitting.
+3. Statistical feature extraction.
+4. Machine learning model training and evaluation.
+5. Hyperparameter tuning and probability threshold optimization.
+6. Real-time sensor data collection using ESP32 and MPU6050.
+7. Analysis of normal daily activity data.
+8. Study and implementation of the original EMFFD algorithm.
+9. Analysis of false positives and false negatives.
+10. Development of the Improved EMFFD algorithm.
+11. Threshold optimization and performance evaluation.
+12. Real-time implementation on ESP32.
+13. Indoor smartphone-based location tracking.
+14. Outdoor GPS-based location tracking.
+15. Telegram emergency alert integration.
+16. Final hybrid system integration and prototype testing.
 
-## 3. Project Objectives
+## Dataset
 
-- Analyse fall and normal activity patterns using the SisFall dataset.
-- Perform data preprocessing, windowing and statistical feature extraction.
-- Implement and evaluate machine learning and deep learning algorithms.
-- Analyse model performance using different evaluation metrics.
-- Perform hyperparameter tuning and probability threshold optimization.
-- Develop a customized EMFFD fall detection algorithm.
-- Improve the EMFFD algorithm using four motion parameters.
-- Perform statistical analysis of fall and normal activity recordings.
-- Collect real-time sensor data using ESP32, MPU6050 and PuTTY.
-- Compare real-time sensor readings with dataset recordings.
-- Implement the Improved EMFFD algorithm on ESP32.
-- Develop indoor and outdoor location tracking.
-- Send emergency notifications through Telegram.
-- Develop a portable, rechargeable and low-cost wearable prototype.
+The SisFall dataset was used for training and evaluating the fall detection algorithms.
 
-## 4. Dataset
+The dataset contains fall activities and activities of daily living performed by young and elderly participants.
 
-The SisFall dataset was used for machine learning model training, validation, testing and custom algorithm development.
+Six motion sensor channels were considered:
 
-The dataset contains accelerometer and gyroscope recordings of different fall activities and normal daily activities.
-
-| Parameter | Description |
+| Channel | Description |
 |---|---|
-| Dataset | SisFall |
-| Total participants | 38 |
-| Total recordings | 4,505 |
-| Fall recordings | 1,798 |
-| Normal activity recordings | 2,707 |
-| Original sampling frequency | 200 Hz |
-| Selected sensor channels | 6 |
-| Classification type | Binary classification |
+| AX | Acceleration along X-axis |
+| AY | Acceleration along Y-axis |
+| AZ | Acceleration along Z-axis |
+| GX | Angular velocity along X-axis |
+| GY | Angular velocity along Y-axis |
+| GZ | Angular velocity along Z-axis |
 
-### Selected Sensor Channels
+The activities were classified into two categories:
 
-- AX - Acceleration along the X-axis
-- AY - Acceleration along the Y-axis
-- AZ - Acceleration along the Z-axis
-- GX - Angular velocity along the X-axis
-- GY - Angular velocity along the Y-axis
-- GZ - Angular velocity along the Z-axis
+- Normal activity
+- Fall activity
 
-### Activity Classification
+Participant-based splitting was performed to separate the training, validation and testing datasets without participant overlap.
 
-- Class 0: No-Fall
-- Class 1: Fall
+Dataset reference:
 
-## 5. Software Methodology
+https://doi.org/10.3390/s17010198
 
-The software implementation was carried out using Python in Google Colab.
+## Data Preprocessing and Feature Extraction
 
-The main stages of software implementation were:
+The raw sensor data was extracted from the SisFall dataset and processed for machine learning implementation.
 
-1. Dataset collection and loading.
-2. Dataset organization.
-3. Sensor channel selection.
-4. Fall and No-Fall activity labelling.
-5. Class distribution analysis.
-6. Participant-based dataset splitting.
-7. Data preprocessing.
-8. Windowing and segmentation.
-9. Statistical feature extraction.
-10. Feature normalization.
-11. Machine learning model training.
-12. Deep learning model training.
-13. Model performance evaluation.
-14. Hyperparameter tuning.
-15. Additional feature extraction.
-16. Probability threshold optimization.
-17. Real-time sensor data collection and analysis.
-18. Development of the original EMFFD algorithm.
-19. Statistical analysis of motion parameters.
-20. Development of the Improved EMFFD algorithm.
-21. Threshold optimization.
-22. Participant-based algorithm evaluation.
-23. Real-time hardware implementation.
+The preprocessing steps included:
 
-## 6. Participant-Based Dataset Splitting
+- Loading sensor data.
+- Extracting accelerometer and gyroscope channels.
+- Assigning fall and normal activity labels.
+- Participant-based dataset splitting.
+- Windowing of sensor data.
+- Statistical feature extraction.
+- Feature scaling where required.
 
-The dataset was divided into training, validation and testing sets based on individual participants.
-
-| Dataset | Number of Participants |
-|---|---:|
-| Training | 22 |
-| Validation | 8 |
-| Testing | 8 |
-| Total | 38 |
-
-Participant-based splitting was used to avoid data leakage between training, validation and testing datasets.
-
-This approach helps evaluate model performance on participants who were not included during training.
-
-## 7. Windowing and Segmentation
-
-The sensor recordings have different lengths. Therefore, the recordings were divided into overlapping windows to provide uniform input for machine learning models.
-
-| Parameter | Value |
-|---|---|
-| Window size | 256 samples |
-| Overlap | 50% |
-| Step size | 128 samples |
-| Number of sensor channels | 6 |
-| Window shape | (256, 6) |
-
-Overlapping windows help retain important motion information between consecutive segments.
-
-## 8. Statistical Feature Extraction
-
-Statistical features were extracted from each sensor channel to represent different motion characteristics.
-
-The initial statistical features included:
+Initially, four statistical features were extracted from each of the six sensor channels:
 
 - Mean
 - Standard deviation
 - Minimum
 - Maximum
 
-Four statistical features were extracted from each of the six sensor channels.
+This resulted in a total of 24 statistical features.
 
-Total initial features:
+During further machine learning experiments, the number of features was increased from 24 to 32 to study improvements in fall detection performance.
 
-    6 sensor channels × 4 statistical features = 24 features
+## Machine Learning Implementation
 
-Additional motion-related features were explored during further experiments, increasing the number of input features to 32.
+The following machine learning and deep learning algorithms were implemented and evaluated:
 
-Feature normalization was performed to maintain consistency between features having different numerical ranges.
+- K-Nearest Neighbors (KNN)
+- Random Forest (RF)
+- One-Dimensional Convolutional Neural Network (1D CNN)
+- Histogram-Based Gradient Boosting (HGB)
 
-## 9. Feature Checkpoints and Model Verification
+The models were evaluated using accuracy, precision, recall, F1-score and confusion matrices.
 
-Feature checkpoint files were used during the machine learning experiments to store and reuse extracted features.
+### Initial Machine Learning Results
 
-Both 24-feature and 32-feature representations were evaluated.
-
-During real-time sensor prediction experiments, differences between the extracted features and the features expected by the trained model were identified.
-
-The following parameters were checked:
-
-- Number of input features.
-- Feature order.
-- Feature dimensions.
-- Scaler mean values.
-- Scaler standard deviation values.
-- Compatibility between the trained model and feature extraction process.
-
-These checks helped identify feature and scaler compatibility issues during hardware data prediction.
-
-## 10. Machine Learning and Deep Learning Algorithms
-
-### K-Nearest Neighbors (KNN)
-
-KNN classifies sensor data based on the similarity between the input features and neighbouring training samples.
-
-### Random Forest (RF)
-
-Random Forest combines multiple decision trees to classify fall and normal activity patterns.
-
-### One-Dimensional Convolutional Neural Network (1D CNN)
-
-1D CNN learns motion patterns directly from sequential sensor data using convolutional layers.
-
-### Histogram-Based Gradient Boosting (HGB)
-
-Histogram-Based Gradient Boosting was evaluated using additional extracted features and probability threshold optimization to improve fall detection performance.
-
-## 11. Model Evaluation Metrics
-
-The algorithms were evaluated using the following metrics:
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Specificity
-- Confusion matrix
-
-Recall was considered important because missed falls may result in delayed emergency assistance.
-
-Precision and specificity were considered to reduce unnecessary emergency alerts caused by false fall detection.
-
-## 12. Initial Machine Learning Results
-
-| Algorithm | Accuracy | Precision | Recall | F1-Score |
+| Algorithm | Accuracy (%) | Precision (%) | Recall (%) | F1-Score (%) |
 |---|---:|---:|---:|---:|
-| KNN | 73.46% | 64.49% | 60.91% | 62.65% |
-| Random Forest | 79.18% | 76.14% | 62.67% | 68.75% |
-| 1D CNN | 78.47% | 74.70% | 62.10% | 67.82% |
+| KNN | 73.46 | 64.49 | 60.91 | 62.65 |
+| Random Forest | 79.18 | 76.14 | 62.67 | 68.75 |
+| 1D CNN | 78.47 | 74.70 | 62.10 | 67.82 |
 
-Random Forest achieved the highest accuracy in this initial model comparison.
+These results were obtained using the SisFall validation dataset.
 
-However, missed falls and false classifications were observed.
+Random Forest achieved the highest initial accuracy among the three models. However, its recall indicated that some actual fall activities were not detected.
 
-Further experiments were performed using additional features, hyperparameter tuning and probability threshold optimization.
+### Model Tuning and Threshold Optimization
 
-## 13. Histogram-Based Gradient Boosting Optimization
+Further experiments were performed using:
 
-Histogram-Based Gradient Boosting was evaluated using 32 input features.
+- Hyperparameter tuning.
+- Additional feature extraction.
+- Feature scaling.
+- Probability threshold optimization.
+- Histogram-Based Gradient Boosting.
 
-Different probability thresholds were analysed to improve fall detection recall.
+After hyperparameter tuning, Random Forest achieved a validation accuracy of 81.99% with a recall of 56.79%.
 
-A probability threshold of 0.30 was selected for the final HGB evaluation.
+Histogram-Based Gradient Boosting was implemented using 32 extracted features.
 
-### Final HGB Test Results
+A probability threshold of 0.30 was selected to give greater importance to fall detection.
 
-| Parameter | Value |
+The selected threshold achieved a validation recall of 79.92%.
+
+### Histogram-Based Gradient Boosting Test Results
+
+| Metric | Result |
 |---|---:|
-| Input features | 32 |
-| Probability threshold | 0.30 |
-| Total test windows | 11,186 |
 | Accuracy | 82.98% |
 | Precision | 67.33% |
 | Recall | 81.42% |
-| F1-score | 73.71% |
+| F1-Score | 73.71% |
 
-### HGB Confusion Matrix
+Although further optimization improved fall detection recall, missed falls and false alarms were still observed.
 
-| Parameter | Count |
+This motivated further investigation of a threshold-based fall detection approach suitable for real-time hardware implementation.
+
+## Real-Time Sensor Data Collection
+
+Real-time accelerometer and gyroscope data were collected using ESP32 and MPU6050.
+
+The MPU6050 sensor was calibrated before collecting motion data.
+
+The sensor provided six motion parameters:
+
+AX, AY, AZ, GX, GY and GZ.
+
+An initial CSV file containing 256 samples and six sensor channels was collected and verified.
+
+Further sensor data was collected for normal daily activities, including:
+
+- Sitting and standing
+- Bending
+- Walking
+
+Arduino Serial Monitor, PuTTY and Python-based CSV collection were used during sensor data collection and analysis.
+
+The collected data was processed to study the motion characteristics of normal activities.
+
+A total of 77 normal activity windows were obtained during one stage of the EMFFD feature analysis.
+
+| Activity | Number of Windows |
 |---|---:|
-| True Positives | 2,669 |
-| True Negatives | 6,613 |
-| False Positives | 1,295 |
-| False Negatives | 609 |
+| Sitting and standing | 29 |
+| Bending | 29 |
+| Walking | 19 |
+| Total | 77 |
 
-Although HGB improved fall detection recall, false alarms and missed falls were still observed.
+Each window contained 100 samples.
 
-These observations motivated further investigation of motion-based fall detection conditions.
+The collected normal activity data helped in studying motion parameters and understanding the differences between normal movements and fall-related movements.
 
-## 14. Need for a Custom Fall Detection Algorithm
+## Original EMFFD Algorithm
 
-Machine learning algorithms can identify different motion patterns, but their computational requirements and feature compatibility must be considered during real-time embedded implementation.
+The original EMFFD algorithm was studied and implemented as part of the fall detection analysis.
 
-Normal activities may also produce sudden acceleration changes similar to falls.
+The algorithm was evaluated using the SisFall dataset to understand its ability to distinguish fall activities from normal activities.
 
-Instead of depending only on a trained classification model or a single acceleration threshold, multiple motion parameters were analysed to develop a lightweight threshold-based fall detection algorithm.
+False positive and false negative cases were analysed to identify the limitations of the original approach.
 
-The main reasons for developing a custom algorithm were:
+Further analysis was carried out using acceleration magnitude, orientation change, gyroscope peak magnitude and post-impact stability.
 
-- Reduce false alarms.
-- Identify important fall-related motion characteristics.
-- Consider both linear and rotational movements.
-- Reduce computational requirements.
-- Support continuous monitoring on ESP32.
-- Enable low-cost wearable implementation.
+Based on this analysis, the original EMFFD algorithm was modified to develop the Improved EMFFD algorithm.
 
-## 15. Original EMFFD Algorithm
+## Improved EMFFD Algorithm
 
-The original EMFFD algorithm was developed using three-axis acceleration readings.
+The Improved EMFFD algorithm is a modified threshold-based fall detection algorithm developed as part of this project.
 
-The algorithm considers three main motion parameters:
+It is not a built-in machine learning algorithm.
 
-- Peak acceleration magnitude.
-- Orientation change.
-- Post-event stability.
+The algorithm combines four motion parameters to identify a fall event.
 
-The original algorithm maintains 256 pre-event samples and collects 512 post-event samples.
+### 1. Acceleration Magnitude
 
-Two decision paths were developed using different threshold combinations.
+Acceleration magnitude is calculated using acceleration values along the three axes.
 
-| Motion Parameter | Path 1 | Path 2 |
-|---|---|---|
-| Peak acceleration | > 600 | > 1000 |
-| Orientation change | > 45 degrees | > 35 degrees |
-| Post-event standard deviation | Not considered | < 5 |
+A = sqrt(AX² + AY² + AZ²)
 
-The final decision was obtained using OR-based logic.
+It is used to identify sudden acceleration or impact during a fall.
 
-A possible fall was detected when either of the two decision paths was satisfied.
+### 2. Orientation Change
 
-The threshold values were based on the original dataset representation before physical-unit conversion.
+Orientation change is calculated by comparing the mean acceleration vectors before and after the impact.
 
-### Original EMFFD Performance
+The angle between the two acceleration vectors is calculated using the dot product.
 
-The original EMFFD algorithm was evaluated using all 4,505 SisFall recordings.
+It is used to identify changes in body posture during a fall.
 
-| Parameter | Value |
-|---|---:|
-| Total recordings | 4,505 |
-| Fall recordings | 1,798 |
-| No-Fall recordings | 2,707 |
-| True Positives | 1,651 |
-| True Negatives | 2,645 |
-| False Positives | 62 |
-| False Negatives | 147 |
-| Accuracy | 95.36% |
-| Precision | 96.38% |
-| Recall | 91.82% |
-| Specificity | 97.71% |
-| F1-score | 94.05% |
+### 3. Gyroscope Peak Magnitude
 
-Participant-based evaluation was also performed.
+Gyroscope magnitude is calculated using angular velocity values along the three axes.
 
-The original algorithm achieved a test accuracy of 96.30% and recall of 91.61%.
+G = sqrt(GX² + GY² + GZ²)
 
-Although the original EMFFD algorithm achieved good performance, false alarms and missed falls were observed.
+The peak gyroscope magnitude around the impact is considered to identify sudden rotational movement.
 
-These limitations motivated the development of the Improved EMFFD algorithm.
-
-## 16. Proposed Improved EMFFD Algorithm
-
-The Improved EMFFD algorithm was developed by modifying the original EMFFD algorithm.
-
-The major improvements include:
-
-- Inclusion of gyroscope readings.
-- Use of six-axis motion sensor data.
-- Conversion of raw sensor readings into physical units.
-- Resampling of sensor data to match hardware sampling frequency.
-- Statistical analysis of four motion parameters.
-- Optimization of threshold values.
-- Replacement of OR-based logic with AND-based logic.
-- Implementation suitable for real-time ESP32 operation.
-
-The Improved EMFFD algorithm is a customized threshold-based fall detection algorithm developed as part of this project.
-
-Unlike KNN, Random Forest, 1D CNN and HGB, it is not a ready-made classification algorithm provided by a machine learning library.
-
-The mathematical operations used in the algorithm are existing mathematical methods, while the selection of motion parameters, threshold combinations and decision logic form the customized algorithm.
-
-## 17. Four Motion Parameters of Improved EMFFD
-
-### 17.1 Acceleration Magnitude
-
-Acceleration magnitude represents the combined acceleration measured along the X, Y and Z axes.
-
-Formula:
-
-    A = sqrt(AX² + AY² + AZ²)
-
-Peak acceleration magnitude helps identify sudden body movement or impact during a possible fall.
-
-### 17.2 Orientation Change
-
-Orientation change represents the difference in body orientation before and after a possible fall.
-
-The angle between acceleration vectors is calculated using the dot product.
-
-Formula:
-
-    O = cos⁻¹((V1 · V2) / (|V1| × |V2|))
-
-Where:
-
-- V1 represents the acceleration vector before the event.
-- V2 represents the acceleration vector after the event.
-
-The calculated angle is expressed in degrees.
-
-A significant orientation change helps distinguish falls from some normal activities.
-
-### 17.3 Gyroscope Peak Magnitude
-
-Gyroscope magnitude represents the combined angular velocity measured along the X, Y and Z axes.
-
-Formula:
-
-    G = sqrt(GX² + GY² + GZ²)
-
-The peak gyroscope magnitude helps identify sudden rotational movement during a possible fall.
-
-### 17.4 Post-Impact Stability
+### 4. Post-Impact Stability
 
 Post-impact stability is calculated using the standard deviation of acceleration magnitude after the impact.
 
-A lower standard deviation indicates reduced body movement after the event.
+It is used to determine whether the person remains relatively stationary after the fall.
 
-This parameter helps distinguish possible falls from activities involving continuous movement.
+## Threshold Optimization
 
-## 18. Statistical Analysis of Fall and No-Fall Parameters
+The threshold values were selected through analysis and evaluation of the motion parameters.
 
-The four motion parameters were analysed separately for fall and normal activity recordings.
+The final threshold values used in the Improved EMFFD hardware implementation are:
 
-The analysis focused on:
-
-- Peak acceleration magnitude.
-- Orientation change.
-- Peak gyroscope magnitude.
-- Post-impact stability.
-
-Statistical measures and graphical representations were used to study the distribution and variation of these parameters.
-
-Fall and No-Fall values were compared to understand the differences between their motion characteristics.
-
-Different threshold combinations were evaluated by observing false positives, false negatives and correctly classified recordings.
-
-The analysis supported the selection of suitable threshold conditions for the Improved EMFFD algorithm.
-
-## 19. Sensor Unit Conversion and Resampling
-
-The original SisFall dataset was recorded at 200 Hz.
-
-For consistency with the hardware implementation, the sensor recordings used for Improved EMFFD evaluation were resampled to 50 Hz.
-
-| Parameter | Value |
+| Motion Parameter | Threshold |
 |---|---|
-| Original sampling frequency | 200 Hz |
-| Target sampling frequency | 50 Hz |
-| Resampling factor | 4 |
-| Hardware sampling interval | 20 ms |
+| Acceleration Magnitude | >= 1.15 g |
+| Orientation Change | >= 40 degrees |
+| Gyroscope Peak Magnitude | >= 20 degrees/second |
+| Post-Impact Stability | < 0.020 g |
 
-The raw sensor readings were converted into physical units.
+All four conditions must be satisfied for a fall to be detected.
 
-- Acceleration is represented in g.
-- Angular velocity is represented in degrees per second.
+If any one of the conditions is not satisfied, the candidate event is not classified as a fall.
 
-The hardware sensor configuration used the following measurement ranges:
+## Improved EMFFD Performance Evaluation
 
-| Parameter | Value |
-|---|---|
-| Accelerometer range | ±16 g |
-| Gyroscope range | ±2000 degrees/s |
-| Accelerometer sensitivity | 2048 LSB/g |
-| Gyroscope sensitivity | 16.4 LSB/(degrees/s) |
+The Improved EMFFD algorithm was evaluated using selected recordings from the SisFall dataset.
 
-Dataset sensor conversion and hardware sensor conversion were considered separately to maintain consistency between their physical units.
+Recordings from participants SA01 to SA06 were considered during threshold optimization.
 
-## 20. Threshold Selection and Optimization
+Recordings from participants SA07 to SA23 were used for the final evaluation.
 
-Recordings from participants SA01 to SA06 were used during threshold optimization.
+A total of 340 recordings from 17 participants were considered for the final evaluation.
 
-Different threshold combinations were evaluated using the four motion parameters.
+### Evaluation Recordings
 
-### Final Improved EMFFD Thresholds
+| Activity | Number of Recordings |
+|---|---:|
+| Fall | 255 |
+| Normal | 85 |
+| Total | 340 |
 
-| Motion Parameter | Threshold | Decision Condition |
-|---|---:|---|
-| Acceleration magnitude | 1.15 g | A >= 1.15 g |
-| Orientation change | 40 degrees | O >= 40 degrees |
-| Gyroscope peak magnitude | 20 degrees/s | G >= 20 degrees/s |
-| Post-impact stability | 0.020 g | S < 0.020 g |
+### Confusion Matrix
 
-## 21. Improved EMFFD Decision Logic
+| Actual Class | Predicted Fall | Predicted Normal |
+|---|---:|---:|
+| Fall | 236 | 19 |
+| Normal | 0 | 85 |
 
-The Improved EMFFD algorithm uses AND-based decision logic.
+### Performance Metrics
 
-A fall is detected only when all four threshold conditions are satisfied.
-
-    IF acceleration magnitude >= 1.15 g
-    AND orientation change >= 40 degrees
-    AND gyroscope peak magnitude >= 20 degrees/s
-    AND post-impact stability < 0.020 g
-
-        Fall Detected
-
-    ELSE
-
-        No-Fall
-
-The system continues monitoring when the required conditions are not satisfied.
-
-A cooldown and reactivation mechanism is used to prevent repeated emergency notifications for the same fall event.
-
-## 22. Improved EMFFD Algorithm Evaluation
-
-The Improved EMFFD algorithm was evaluated using selected recordings from participants SA07 to SA23.
-
-A total of 17 participants were considered.
-
-For each participant:
-
-- 15 fall recordings.
-- 5 normal activity recordings.
-
-### Participant-Based Evaluation
-
-| Parameter | SA07-SA15 | SA16-SA23 | Overall |
-|---|---:|---:|---:|
-| Participants | 9 | 8 | 17 |
-| Fall recordings | 135 | 120 | 255 |
-| No-Fall recordings | 45 | 40 | 85 |
-| Total recordings | 180 | 160 | 340 |
-| True Positives | 126 | 110 | 236 |
-| True Negatives | 45 | 40 | 85 |
-| False Positives | 0 | 0 | 0 |
-| False Negatives | 9 | 10 | 19 |
-| Accuracy | 95.00% | 93.75% | 94.41% |
-| Precision | 100% | 100% | 100% |
-| Recall | 93.33% | 91.67% | 92.55% |
-| Specificity | 100% | 100% | 100% |
-| F1-score | 96.55% | 95.65% | 96.13% |
-
-### Final Improved EMFFD Performance
-
-| Performance Metric | Value |
+| Metric | Result |
 |---|---:|
 | Accuracy | 94.41% |
 | Precision | 100% |
 | Recall | 92.55% |
 | Specificity | 100% |
-| F1-score | 96.13% |
+| F1-Score | 96.13% |
 
-Out of 255 selected fall recordings, 236 falls were correctly detected and 19 falls were missed.
+Out of 255 fall recordings, 236 were correctly detected and 19 were missed.
 
-All 85 selected normal activity recordings were correctly classified.
+All 85 normal activity recordings were correctly classified. No false positives were observed in the selected evaluation recordings.
 
-No false alarms were observed among the selected normal activity recordings.
+The machine learning models and Improved EMFFD algorithm were evaluated using different evaluation sets. Therefore, their results should not be considered a direct comparison on an identical test set.
 
-The original EMFFD and Improved EMFFD algorithms were evaluated on different sets of recordings. Therefore, their overall accuracy values cannot be directly compared.
+The reported 94.41% accuracy represents the selected SisFall dataset evaluation and not real-time wearable hardware accuracy.
 
-These results represent dataset-based evaluation and not real-time hardware or clinical accuracy.
-
-## 23. Hardware Components
+## Hardware Components
 
 | Component | Purpose |
 |---|---|
-| ESP32-WROOM-32E | Sensor processing, fall detection and wireless communication |
-| MPU6050 | Three-axis acceleration and gyroscope measurements |
-| NEO-6M GPS Module | GPS-based location tracking |
-| Rechargeable Li-Po Battery | Portable power supply |
-| TP4056 Charging Module | Battery charging |
-| Voltage Boost Converter | Power supply voltage conversion |
-| ON/OFF Switch | Power control |
-| Smartphone | Location tracking and internet connectivity |
-| Connecting Wires | Hardware interfacing |
+| ESP32-WROOM-32E | Sensor data processing, fall detection and Wi-Fi communication |
+| MPU6050 | Acceleration and angular velocity measurement |
+| NEO-6M GPS Module | Outdoor location tracking |
+| Rechargeable Battery | Portable power supply |
+| Battery Charging Module | Battery charging |
+| Voltage Boost Converter | Power supply arrangement |
+| Smartphone | Indoor location tracking and mobile hotspot |
 
-## 24. MPU6050 Sensor Interfacing
+## Hardware Implementation
 
-The MPU6050 sensor was interfaced with the ESP32 using the I2C communication protocol.
+The Improved EMFFD algorithm was implemented on the ESP32 microcontroller using Embedded C/C++.
 
-### I2C Connections
+The MPU6050 continuously measures acceleration and angular velocity along the three axes.
+
+The collected sensor values are converted into physical units and corrected using the calibration offsets.
+
+The processed sensor data is stored in a circular buffer and used to calculate the four Improved EMFFD motion parameters.
+
+### Hardware Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Microcontroller | ESP32 |
+| Motion Sensor | MPU6050 |
+| I2C Address | 0x68 |
+| Sampling Frequency | 50 Hz |
+| Sampling Interval | 20 ms |
+| Accelerometer Range | +/-16 g |
+| Gyroscope Range | +/-2000 degrees/second |
+| Circular Buffer | 256 samples |
+| Serial Baud Rate | 115200 |
+
+### Sensor Calibration Offsets
+
+| Sensor Channel | Offset |
+|---|---:|
+| AX | -0.17478 |
+| AY | 0.02002 |
+| AZ | 0.00207 |
+| GX | 0.23524 |
+| GY | 1.34890 |
+| GZ | -0.10280 |
+
+### MPU6050 Interfacing
 
 | MPU6050 Pin | ESP32 Pin |
 |---|---|
@@ -551,371 +358,177 @@ The MPU6050 sensor was interfaced with the ESP32 using the I2C communication pro
 | SDA | GPIO21 |
 | SCL | GPIO22 |
 
-The sensor continuously collects acceleration and gyroscope readings along three axes.
+The MPU6050 communicates with the ESP32 using I2C communication.
 
-The temperature channel was not considered for fall detection.
+### GPS Interfacing
 
-The final hardware implementation uses a sampling frequency of 50 Hz, corresponding to a sampling interval of 20 ms.
+The NEO-6M GPS module communicates with the ESP32 using UART.
 
-## 25. Sensor Calibration
+- GPS TX is connected to ESP32 GPIO16.
+- GPS baud rate is 9600.
+- TinyGPSPlus library is used for processing GPS data.
 
-Sensor calibration was performed to reduce measurement offsets and improve the consistency of real-time sensor readings.
+## System Architecture
 
-The accelerometer and gyroscope readings were collected and analysed to determine the calibration offsets.
+```text
+               MPU6050 Sensor
+                      |
+                      v
+              ESP32 Controller
+                      |
+                      v
+            Sensor Data Processing
+                      |
+                      v
+            Improved EMFFD Algorithm
+                      |
+                      v
+                Fall Detection
+                  /       \
+                No         Yes
+                |           |
+          Continue          v
+          Monitoring   Location Selection
+                        /           \
+                      GPS        Smartphone
+                        \           /
+                         v         v
+                       Available Location
+                              |
+                              v
+                     Wi-Fi / Mobile Hotspot
+                              |
+                              v
+                         Telegram Bot
+                              |
+                              v
+                      Emergency Notification
+                          to Caregiver
+```
 
-### Calibration Offset Values
+## Indoor Fall Detection
 
-| Sensor Axis | Calibration Offset | Unit |
-|---|---:|---|
-| AX | -0.17478 | g |
-| AY | 0.02002 | g |
-| AZ | 0.00207 | g |
-| GX | 0.23524 | degrees/s |
-| GY | 1.34890 | degrees/s |
-| GZ | -0.10280 | degrees/s |
+GPS signals may not be available or reliable in indoor environments.
 
-The calculated offsets were applied during real-time sensor data collection and fall detection.
+To obtain indoor location information, a smartphone application was developed using MIT App Inventor.
 
-## 26. Real-Time Sensor Data Collection
+The application obtains smartphone location information and sends it to the ESP32 through Wi-Fi.
 
-Real-time sensor data was collected using ESP32 and MPU6050.
+The ESP32 receives the location information using a web server and stores the latest available location.
 
-The sensor was positioned around the waist during motion data collection.
+The received location information includes:
 
-The ESP32 continuously collected six-axis sensor readings and transmitted them through serial communication.
+- Latitude
+- Longitude
+- Location accuracy
+- Address, when available
 
-Arduino IDE Serial Monitor was initially used to observe and verify the sensor readings.
+When a fall is detected, the ESP32 retrieves the stored smartphone location and sends an emergency notification through Telegram.
 
-A Python-based serial data collection program was also used to automatically collect and store sensor readings in CSV format.
+The system distinguishes between recently received location and last known location.
 
-### Initial CSV Data Collection
+If only the last known location is available, a warning is included in the emergency notification.
 
-| Parameter | Value |
-|---|---|
-| File name | esp32_sensor_data.csv |
-| Number of samples | 256 |
-| Number of sensor channels | 6 |
-| Data shape | (256, 6) |
-| Serial baud rate | 115200 |
-| File format | CSV |
+If no smartphone location is available, the fall notification can still be sent without location information.
 
-The data collection program was corrected to ensure that exactly 256 valid sensor readings were stored.
+## Outdoor Fall Detection
 
-### Sensor Data Format
+The NEO-6M GPS module is used to obtain outdoor location information.
 
-    AX, AY, AZ, GX, GY, GZ
+GPS data is continuously received and processed by the ESP32 using the TinyGPSPlus library.
 
-The collected CSV file was used for further data analysis and machine learning prediction experiments.
+When a fall is detected, the ESP32 checks whether valid and recent GPS coordinates are available.
 
-## 27. Real-Time Data Collection and Monitoring Using PuTTY
+The latitude and longitude values are included in the Telegram emergency notification along with a Google Maps location link.
 
-PuTTY was used as a terminal application during hardware development, sensor data collection and testing.
+If valid GPS coordinates are unavailable, the outdoor program can send a fall notification without GPS location information.
 
-It was used to observe and log the sensor readings transmitted by the ESP32.
+## Hybrid Indoor and Outdoor Fall Detection
 
-PuTTY supported both development-stage serial monitoring and wireless monitoring during prototype testing.
+The final integrated prototype combines the indoor smartphone-based location tracking and outdoor GPS-based location tracking implementations.
 
-The main purposes of using PuTTY were:
+The location source is automatically selected based on the availability of valid location information.
 
-- Observe real-time sensor readings.
-- Record acceleration and gyroscope data.
-- Collect sensor readings for CSV-based analysis.
-- Monitor calculated motion parameters.
-- Observe Fall and No-Fall classification results.
-- Support hardware debugging.
-- Monitor wireless prototype operation.
+The location selection follows the following approach:
 
-PuTTY was used during development and testing. It is not required for standalone fall detection operation.
+1. Use valid and recent GPS location when available.
+2. Use smartphone location when GPS location is unavailable.
+3. Use the last known smartphone location with a warning when applicable.
+4. Send a fall notification without location information when neither location source is available.
 
-## 28. Normal Activity Data Collection
+This approach allows the prototype to provide emergency notifications in both indoor and outdoor environments, depending on location and internet availability.
 
-Real-time sensor readings were collected for different normal daily activities.
+## Telegram Emergency Notification
 
-The collected activity files included:
+Telegram Bot API is used to send emergency notifications to caregivers.
 
-| Activity | CSV File | Recorded Samples |
-|---|---|---:|
-| Sitting and standing | sit_stand.csv | 1,541 |
-| Bending | bending.csv | 1,542 |
-| Walking | walking.csv | 1,042 |
+The ESP32 connects to the internet using Wi-Fi or a smartphone mobile hotspot.
 
-The collected activity data was checked for missing values and consistency.
+When the Improved EMFFD algorithm detects a fall, the available location information is included in the Telegram notification.
 
-These recordings were used to study normal movement patterns and compare them with fall-related motion characteristics.
+Depending on the available location source, the notification contains:
 
-## 29. Comparison of SisFall and Real-Time Sensor Data
+- Fall detection message.
+- Location source.
+- Latitude and longitude.
+- Location status.
+- Address, when available.
+- Location accuracy, when available.
+- Google Maps location link.
 
-The sensor readings collected from ESP32 were compared with the SisFall dataset.
+The Google Maps link allows the caregiver to view the available location.
 
-The comparison included:
+A separate GSM module is not used in the final implementation.
 
-- Sensor data dimensions.
-- Acceleration values.
-- Gyroscope values.
-- Sampling frequency.
-- Sensor measurement units.
-- Statistical features.
-- Motion parameter distributions.
-- Fall and No-Fall characteristics.
+## FreeRTOS and Alert Management
 
-Differences in sensor representation and feature scaling were investigated during the experiments.
+FreeRTOS features were used to manage network communication separately from continuous sensor data processing.
 
-The comparison helped identify the importance of physical-unit conversion, sensor calibration and consistent sampling frequency.
+The implementation includes:
 
-## 30. Improved EMFFD Implementation on ESP32
+- Separate tasks for smartphone location handling and Telegram communication.
+- Queue-based transfer of fall alert information.
+- Mutex-based protection of shared smartphone location data.
+- Wi-Fi reconnection.
+- Telegram alert retry mechanism.
+- Alert reactivation after a quiet period.
 
-The Improved EMFFD algorithm was implemented using C/C++ in Arduino IDE.
+The indoor and outdoor Arduino programs use a 10-second quiet period before allowing another fall alert.
 
-The main implementation steps are:
+## Prototype Testing
 
-1. Initialize the ESP32 and MPU6050 sensor.
-2. Configure the accelerometer and gyroscope.
-3. Set the sampling frequency to 50 Hz.
-4. Collect six-axis sensor readings.
-5. Convert raw readings into physical units.
-6. Apply sensor calibration offsets.
-7. Store readings in a circular buffer of 256 samples.
-8. Calculate acceleration magnitude.
-9. Calculate orientation change.
-10. Calculate gyroscope peak magnitude.
-11. Calculate post-impact stability.
-12. Compare the calculated values with the optimized thresholds.
-13. Apply AND-based decision logic.
-14. Classify the activity as Fall or No-Fall.
-15. Initiate the emergency alert process when a fall is detected.
-16. Prevent repeated alerts for the same event.
-17. Continue monitoring.
-
-The calculated motion parameters and fall detection status were monitored using Arduino IDE Serial Monitor and PuTTY.
-
-The Improved EMFFD algorithm runs directly on ESP32 without requiring an external computer for fall detection.
-
-## 31. Indoor Fall Detection and Telegram Alerts
-
-The indoor implementation was developed to detect falls and send emergency notifications through Wi-Fi.
-
-A smartphone mobile hotspot provides internet connectivity to the ESP32.
-
-Since GPS signals may be weak or unavailable inside buildings, smartphone-based location tracking was used as an alternative.
-
-When a fall is detected:
-
-1. The ESP32 identifies the fall event.
-2. Available smartphone location information is obtained.
-3. A Google Maps link is generated when coordinates are available.
-4. An emergency message is sent through Telegram.
-
-This approach supports indoor fall detection and emergency notifications without using a separate GSM module.
-
-## 32. Outdoor Fall Detection Using GPS
-
-The outdoor implementation uses the NEO-6M GPS module to obtain location information.
-
-The GPS module communicates with the ESP32 through UART.
-
-The module provides latitude and longitude coordinates when valid satellite signals are available.
-
-When a fall is detected:
-
-1. The ESP32 identifies the fall event.
-2. Available GPS location information is checked.
-3. Valid coordinates are used to generate a Google Maps link.
-4. The emergency alert is sent through Telegram using Wi-Fi connectivity.
-
-The caregiver can open the Google Maps link to identify the reported location of the elderly person.
-
-## 33. Smartphone Application Using MIT App Inventor
-
-A smartphone application was developed using MIT App Inventor to support location tracking.
-
-The application obtains the smartphone's location information and communicates it to the ESP32.
-
-The main functions of the application are:
-
-- Obtain latitude and longitude information.
-- Transfer location coordinates to the ESP32.
-- Provide an alternative location source when GPS is unavailable.
-- Support indoor location-based emergency alerts.
-
-The smartphone also provides internet connectivity through a mobile hotspot.
-
-## 34. Hybrid Location Tracking
-
-The indoor and outdoor implementations were combined to develop a hybrid location tracking mechanism.
-
-The system uses two location sources:
-
-- NEO-6M GPS module.
-- Smartphone-based location tracking.
-
-The hybrid system automatically selects available and suitable location information.
-
-### Automatic Location Selection
-
-1. Check whether valid and recent GPS location information is available.
-2. Use GPS location when the required conditions are satisfied.
-3. Otherwise, check for smartphone location information.
-4. Use smartphone location when available.
-5. Identify previously received smartphone coordinates as the last known location when applicable.
-6. Send an emergency notification without location information if neither location source is available.
-
-This mechanism helps overcome the limitations of depending only on GPS-based location tracking.
-
-## 35. Telegram Emergency Alert System
-
-A Telegram bot was used to send emergency notifications to caregivers.
-
-The ESP32 uses Wi-Fi or a smartphone mobile hotspot to connect to the internet.
-
-The emergency notification includes:
-
-- Fall detection information.
-- Available latitude and longitude coordinates.
-- Location source information.
-- Google Maps link when location information is available.
-
-The caregiver can open the Google Maps link to identify the reported location of the elderly person.
-
-The system uses Wi-Fi-based communication instead of a GSM module.
-
-## 36. FreeRTOS and Wireless Communication
-
-FreeRTOS was used during the integrated ESP32 implementation to support the management of real-time processing and communication operations.
-
-The implementation considered continuous sensor monitoring along with wireless communication and emergency notification handling.
-
-Wi-Fi reconnection and alert retry mechanisms were included during communication experiments to handle temporary connectivity problems.
-
-Cooldown and reactivation mechanisms were used to reduce repeated alerts for the same fall event.
-
-## 37. Battery and Power Supply
-
-A rechargeable battery and power supply circuit were used to support portable operation.
-
-The power supply section includes:
-
-- Rechargeable Li-Po battery.
-- TP4056 charging module.
-- Voltage boost converter.
-- ON/OFF switch.
-
-The charging module supports battery charging.
-
-The voltage boost converter provides the required supply voltage for the hardware.
-
-The battery-powered prototype was tested during indoor wireless operation without a permanent USB connection.
-
-## 38. Complete System Workflow
-
-### Software Implementation
-
-    SisFall Dataset
-           |
-           v
-    Data Preprocessing
-           |
-           v
-    Participant-Based Splitting
-           |
-           v
-    Windowing and Segmentation
-           |
-           v
-    Statistical Feature Extraction
-           |
-           v
-    ML and DL Model Evaluation
-           |
-           v
-    Hyperparameter and Threshold Optimization
-           |
-           v
-    Original EMFFD Algorithm
-           |
-           v
-    Statistical Motion Parameter Analysis
-           |
-           v
-    Improved EMFFD Algorithm
-           |
-           v
-    Participant-Based Evaluation
-
-### Hardware Implementation
-
-    MPU6050 Motion Sensor
-           |
-           v
-    ESP32 Microcontroller
-           |
-           v
-    Sensor Calibration
-           |
-           v
-    Six-Axis Sensor Data Collection
-           |
-           v
-    Four Motion Parameter Calculation
-           |
-           v
-    Improved EMFFD Algorithm
-           |
-           v
-       Fall Detected?
-        /         \
-       No         Yes
-       |           |
-    Continue    Location Selection
-    Monitoring     |
-                   v
-            GPS / Smartphone
-                   |
-                   v
-            Wi-Fi Communication
-                   |
-                   v
-             Telegram Alert
-                   |
-                   v
-            Google Maps Link
-                   |
-                   v
-                Caregiver
-
-## 39. Hardware Testing and Validation
-
-The prototype was tested using normal daily activities and simulated fall conditions.
+The developed prototype was tested using simulated fall events and normal daily activities.
 
 The testing included:
 
-- Walking.
-- Sitting and standing.
-- Bending.
-- Simulated falls.
-- Sensor calibration.
+- MPU6050 sensor calibration.
 - Real-time sensor data collection.
-- CSV data verification.
-- PuTTY-based monitoring.
-- Statistical motion parameter analysis.
-- Fall and No-Fall classification.
-- Indoor smartphone location tracking.
-- Outdoor GPS location tracking.
-- Automatic location source selection.
-- Wi-Fi communication.
+- Normal activity monitoring.
+- Simulated fall detection.
+- Indoor smartphone location reception.
+- Outdoor GPS location reception.
 - Telegram emergency notifications.
-- Google Maps link verification.
-- Wireless monitoring.
-- Battery-powered indoor operation.
-- Smartphone locked-screen location testing.
+- Google Maps location links.
+- Automatic location source selection.
+- Battery-powered operation.
+- Smartphone locked-screen testing.
 
-The prototype demonstrated fall detection, location selection and emergency notification functionality during simulated tests.
+During battery-powered testing, the ESP32 connected to the mobile hotspot, detected simulated falls and transmitted Telegram alerts without being connected to a computer.
 
-## 40. Technologies Used
+During initial locked-screen testing, smartphone location was unavailable in one emergency notification.
+
+After reconnecting the application and checking the required settings, smartphone location was successfully received during a subsequent locked-screen test.
+
+Outdoor GPS location and Telegram communication were verified using USB power.
+
+Reliable battery-only outdoor connectivity requires further verification.
+
+## Technologies and Tools Used
 
 ### Programming Languages
 
 - Python
-- C/C++ (Arduino)
+- Embedded C/C++
 
 ### Machine Learning and Deep Learning
 
@@ -924,173 +537,171 @@ The prototype demonstrated fall detection, location selection and emergency noti
 - 1D CNN
 - Histogram-Based Gradient Boosting
 
-### Python Libraries
+### Data Processing and Analysis
 
-- NumPy
-- Pandas
-- Scikit-learn
-- TensorFlow / Keras
-- Matplotlib
-- PySerial
+- Statistical feature extraction
+- Data preprocessing
+- Feature scaling
+- Hyperparameter tuning
+- Probability threshold optimization
+- Confusion matrix and performance evaluation
 
-### Software and Development Tools
+### Development Tools
 
-- Google Colab - Dataset analysis, model training and algorithm development.
-- Arduino IDE - ESP32 programming and hardware testing.
-- PuTTY - Serial data logging and wireless monitoring.
-- MIT App Inventor - Smartphone location tracking application.
-- Telegram Bot API - Emergency notification system.
-- Google Maps - Location visualization.
-- FreeRTOS - Real-time task management on ESP32.
-- GitHub - Source code management and project documentation.
+- Google Colab
+- Arduino IDE
+- PuTTY
+- MIT App Inventor
 
-### Communication Protocols
+### Hardware and Communication
 
-- I2C - MPU6050 sensor interfacing.
-- UART - GPS and serial communication.
-- Wi-Fi - Smartphone communication and Telegram alerts.
+- ESP32
+- MPU6050
+- NEO-6M GPS
+- I2C
+- UART
+- Wi-Fi
+- FreeRTOS
+- Telegram Bot API
+- Google Maps
 
-## 41. Major Project Contributions
+## Repository Files
 
-- Implementation and evaluation of machine learning and deep learning algorithms.
-- Participant-based dataset splitting.
-- Statistical feature extraction.
-- Evaluation of 24-feature and 32-feature representations.
-- Hyperparameter tuning and probability threshold optimization.
-- Model and scaler compatibility verification.
-- Development of the original EMFFD algorithm.
-- Development of the Improved EMFFD algorithm.
-- Statistical analysis of four motion parameters.
-- Sensor unit conversion and resampling.
-- Threshold selection and optimization.
-- Real-time sensor calibration.
-- Python-based CSV data collection.
-- PuTTY-based sensor monitoring and data logging.
-- Normal activity data collection.
-- Comparison of SisFall and real-time sensor readings.
-- Real-time fall detection using ESP32 and MPU6050.
+| File | Description |
+|---|---|
+| Elderly_Fall_Detection.ipynb | SisFall dataset analysis, preprocessing, machine learning experiments and EMFFD algorithm development |
+| MPU6050_Calibrated_Data.ino | Calibrated accelerometer and gyroscope data collection |
+| Improved_EMFFD_ESP32_Fall_Detection.ino | Real-time implementation of the Improved EMFFD algorithm |
+| Fall_Detection_Indoor_Telegram.ino | Indoor fall detection with smartphone location and Telegram alerts |
+| Fall_Detection_GPS_Telegram.ino | Outdoor fall detection with GPS location and Telegram alerts |
+| Fall_Detection_Hybrid.ino | Final integrated indoor and outdoor fall detection program |
+
+The Arduino programs are organized under the Hardware directory.
+
+## Running the Project
+
+### Software Implementation
+
+1. Download the SisFall dataset.
+2. Open Elderly_Fall_Detection.ipynb using Google Colab.
+3. Configure the required dataset and checkpoint paths.
+4. Install the required Python libraries.
+5. Execute the notebook cells in sequence.
+6. Observe the machine learning results and EMFFD performance analysis.
+
+### Hardware Implementation
+
+1. Install Arduino IDE and the ESP32 board package.
+2. Install the TinyGPSPlus library for GPS-based implementation.
+3. Connect the MPU6050 to the ESP32.
+4. Connect the GPS module for outdoor and hybrid implementations.
+5. Open the required Arduino program.
+6. Configure the Wi-Fi and Telegram credentials locally.
+7. Select the ESP32 board and correct COM port.
+8. Compile and upload the program.
+9. Open Serial Monitor at 115200 baud.
+10. Configure the smartphone application for indoor location tracking.
+11. Verify the sensor readings and emergency alert functionality.
+
+## Wi-Fi and Telegram Configuration
+
+Personal Wi-Fi credentials, Telegram bot tokens and chat IDs are not included in the Arduino source code shared in this repository.
+
+The following placeholders are used:
+
+```cpp
+const char* ssid = "YOUR_WIFI_NAME";
+const char* password = "YOUR_WIFI_PASSWORD";
+const char* botToken = "YOUR_TELEGRAM_BOT_TOKEN";
+const char* chatID = "YOUR_TELEGRAM_CHAT_ID";
+```
+
+Replace these placeholders with valid credentials in the local Arduino program before uploading it to the ESP32.
+
+Do not publish personal credentials or Telegram bot tokens.
+
+## Project Contributions
+
+The main contributions of this project are:
+
+- Evaluation of multiple machine learning algorithms for fall detection.
+- Statistical feature extraction and motion data analysis.
+- Collection and analysis of real-time MPU6050 sensor data.
+- Analysis of the original EMFFD algorithm and its limitations.
+- Development of the Improved EMFFD algorithm using four motion parameters.
+- Threshold optimization and dataset-based performance evaluation.
+- Real-time implementation of Improved EMFFD on ESP32.
 - Indoor smartphone-based location tracking.
 - Outdoor GPS-based location tracking.
-- Smartphone application development using MIT App Inventor.
-- Automatic hybrid location source selection.
-- Telegram and Google Maps integration.
-- FreeRTOS-based implementation experiments.
-- Development of a portable and rechargeable wearable prototype.
+- Automatic location source selection.
+- Telegram emergency alerts with Google Maps integration.
+- Development and testing of a portable wearable prototype.
 
-## 42. Repository Structure
+## Limitations
 
-### Currently Uploaded Files
-
-    Low-Cost-Elderly-Fall-Detection-System/
-    |
-    |-- README.md
-    |
-    |-- Elderly_Fall_Detection.ipynb
-    |
-    |-- Hardware/
-        |
-        |-- MPU6050_Calibrated_Data/
-        |   |-- MPU6050_Calibrated_Data.ino
-        |
-        |-- Improved_EMFFD_ESP32_Fall_Detection/
-            |-- Improved_EMFFD_ESP32_Fall_Detection.ino
-
-### File Description
-
-- README.md: Complete project documentation.
-
-- Elderly_Fall_Detection.ipynb: Dataset preprocessing, feature extraction, statistical analysis, machine learning model evaluation and EMFFD algorithm development.
-
-- MPU6050_Calibrated_Data.ino: Sensor calibration and real-time motion data collection.
-
-- Improved_EMFFD_ESP32_Fall_Detection.ino: ESP32-based Improved EMFFD fall detection implementation.
-
-### Additional Implementation Programs
-
-The following programs were developed for the location tracking and emergency alert stages:
-
-- Fall_Detection_Indoor_Telegram.ino
-- Fall_Detection_GPS_Telegram.ino
-- Fall_Detection_Hybrid.ino
-
-The hybrid program represents the integrated fall detection, location selection and Telegram notification implementation.
-
-These additional programs are pending upload to this repository.
-
-## 43. Project Limitations
-
-- The Improved EMFFD algorithm was evaluated on selected SisFall recordings.
-- The reported dataset accuracy does not represent clinical or real-time hardware accuracy.
-- Some actual falls were missed during dataset evaluation.
-- Telegram alerts depend on Wi-Fi or mobile hotspot connectivity.
-- GPS signals may be weak or unavailable indoors.
+- Telegram emergency notifications depend on Wi-Fi and internet connectivity.
+- GPS location depends on satellite signal availability.
+- Smartphone location depends on application activity, permissions and network connectivity.
 - Continuous smartphone background location updates are not guaranteed.
-- Smartphone location was received during a locked-screen test, but further testing is required.
-- Outdoor GPS and Telegram functionality were verified using USB power.
 - Reliable battery-only outdoor connectivity requires further testing.
-- The prototype requires further real-life testing before practical or medical use.
+- Some fall activities were missed during dataset evaluation.
+- The current network communication uses prototype-level security configurations.
+- Real-time hardware accuracy was not established through a large-scale evaluation.
 
-## 44. Future Scope
+The system is an academic prototype and is not a certified medical or emergency monitoring device.
 
-- Evaluate the algorithm using larger and more diverse datasets.
-- Improve fall detection recall and reduce missed falls.
-- Develop adaptive thresholds based on individual movement patterns.
-- Integrate GSM or LTE for independent internet connectivity.
-- Improve indoor location tracking using BLE or UWB.
-- Improve smartphone background location updates.
-- Optimize battery consumption.
-- Develop a compact PCB.
-- Develop a protective and comfortable wearable enclosure.
-- Integrate additional health monitoring sensors.
-- Include an emergency cancellation button.
-- Conduct further real-life testing with appropriate safety measures.
+## Future Scope
 
-## 45. Sustainable Development Goal
+- Further optimization of the Improved EMFFD algorithm.
+- Evaluation using larger and more diverse datasets.
+- Adaptive threshold selection based on individual movement patterns.
+- Improvement of indoor location tracking.
+- Integration of GSM or LTE for independent communication.
+- Improvement of battery backup and power efficiency.
+- Development of a compact PCB and wearable enclosure.
+- Improvement of network security.
+- Further real-world testing under appropriate safety conditions.
 
-This project supports United Nations Sustainable Development Goal 3 (SDG 3): Good Health and Well-Being.
+## Sustainable Development Goal
 
-The main aim is to improve elderly safety by detecting falls and providing timely emergency notifications to caregivers.
+SDG 3 – Good Health and Well-Being
 
-## 46. Reference Paper
+The project aims to support elderly safety by detecting falls and providing emergency notifications to caregivers with available location information.
 
-Development of a Low-Cost Fall Detection System for the Elderly with Accurate Detection and Real-Time Alerts.
+## References
 
-IEEE International Conference on Smart Instrumentation, Measurement and Applications (ICSIMA), 2024.
+1. Development of a Low-Cost Fall Detection System for the Elderly with Accurate Detection and Real-Time Alerts, IEEE ICSIMA, 2024.
 
-The reference paper was studied to understand existing low-cost fall detection approaches, sensor-based motion analysis and emergency alert mechanisms.
+2. SisFall: A Fall and Movement Dataset.
 
-## 47. Conclusion
+   https://doi.org/10.3390/s17010198
 
-A low-cost wearable fall detection prototype was developed using ESP32 and MPU6050.
+3. ESP32 Documentation.
 
-Different machine learning and deep learning algorithms were implemented and evaluated using the SisFall dataset.
+   https://docs.espressif.com/
 
-Based on the analysis of model performance and motion characteristics, the original EMFFD algorithm was developed and further modified to obtain the Improved EMFFD algorithm.
+4. Telegram Bot API Documentation.
 
-The Improved EMFFD algorithm considers acceleration magnitude, orientation change, gyroscope peak magnitude and post-impact stability.
+   https://core.telegram.org/bots/api
 
-The algorithm achieved 94.41% accuracy, 100% precision, 92.55% recall and 96.13% F1-score on 340 selected SisFall recordings.
+5. MIT App Inventor.
 
-Real-time sensor data was collected using Arduino IDE, PuTTY and Python-based CSV data collection.
+   https://appinventor.mit.edu/
 
-The Improved EMFFD algorithm was implemented directly on the ESP32 for real-time fall detection.
+## Academic Project
 
-The prototype combines fall detection, hybrid GPS and smartphone location tracking, Telegram emergency alerts and rechargeable battery operation.
+This project was developed as part of the Bachelor of Engineering program in Electronics and Communication Engineering at KLE Technological University, Hubballi.
 
-The project demonstrates the application of machine learning, custom algorithm development, embedded systems and IoT to support elderly safety.
+The project combines machine learning, sensor data analysis, embedded systems, wireless communication and location tracking to address elderly safety.
 
-## 48. Academic Project Details
+## Conclusion
 
-- Project: Senior Design Project (SDP)
-- Semester: VII
-- Academic Year: 2026-27
-- School of Electronics and Communication Engineering
-- KLE Technological University, Hubballi
-- Project Guide: Dr. Tanuja R Patil
+The Low-Cost Fall Detection System for Elderly People was developed by combining software-based fall detection analysis and real-time hardware implementation.
 
-## 49. Team Members
+Different machine learning algorithms were initially evaluated using the SisFall dataset. Further analysis of the original EMFFD algorithm led to the development of the Improved EMFFD algorithm.
 
-- Shrushti T
-- Sanmita D
-- Shaheen H
-- Srusti B
+The Improved EMFFD algorithm achieved an accuracy of 94.41%, precision of 100%, recall of 92.55% and F1-score of 96.13% on 340 selected SisFall recordings.
+
+The algorithm was implemented on ESP32 using the MPU6050 sensor and integrated with GPS, smartphone location tracking and Telegram emergency notifications.
+
+The developed prototype demonstrates the feasibility of combining fall detection, hybrid location tracking and emergency notifications using low-cost hardware.
