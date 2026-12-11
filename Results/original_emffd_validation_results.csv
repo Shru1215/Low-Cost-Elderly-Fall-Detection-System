@@ -1,0 +1,2 @@
+Algorithm,Dataset,Split,Total_Recordings,Path1_Acceleration,Path1_Orientation,Path2_Acceleration,Path2_Orientation,Path2_Stability,TP,TN,FP,FN,Accuracy,Precision,Recall,F1_Score
+Original EMFFD,SisFall,Validation,1041,600,45,1000,35,5,410,571,20,40,94.24,95.35,91.11,93.18

@@ -1,0 +1,10 @@
+Metric,Value
+Accuracy,94.41176470588235
+Precision,100.0
+Recall,92.54901960784314
+Specificity,100.0
+F1-score,96.1303462321792
+TP,236.0
+FN,19.0
+TN,85.0
+FP,0.0

@@ -1,0 +1,10 @@
+Metric,Value
+Accuracy,95.0
+Precision,100.0
+Recall,93.33
+Specificity,100.0
+F1-score,96.55
+True Positives,56.0
+False Negatives,4.0
+True Negatives,20.0
+False Positives,0.0
