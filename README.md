@@ -1,4 +1,3 @@
-
 # Low-Cost Fall Detection System for Elderly People
 
 ## Project Overview
@@ -126,6 +125,8 @@ These results were obtained using the SisFall validation dataset.
 
 Random Forest achieved the highest initial accuracy among the three models. However, its recall indicated that some actual fall activities were not detected.
 
+![ML Model Comparison](Images/Algorithm_Results/ML_Model_Comparison.png)
+
 ### Model Tuning and Threshold Optimization
 
 Further experiments were performed using:
@@ -144,6 +145,8 @@ A probability threshold of 0.30 was selected to give greater importance to fall 
 
 The selected threshold achieved a validation recall of 79.92%.
 
+![Probability Threshold Analysis](Images/Algorithm_Results/Probability_Threshold_Analysis.png)
+
 ### Histogram-Based Gradient Boosting Test Results
 
 | Metric | Result |
@@ -156,6 +159,8 @@ The selected threshold achieved a validation recall of 79.92%.
 Although further optimization improved fall detection recall, missed falls and false alarms were still observed.
 
 This motivated further investigation of a threshold-based fall detection approach suitable for real-time hardware implementation.
+
+![HGB Confusion Matrix](Images/Algorithm_Results/HGB_Confusion_Matrix.png)
 
 ## Real-Time Sensor Data Collection
 
@@ -204,6 +209,8 @@ Further analysis was carried out using acceleration magnitude, orientation chang
 
 Based on this analysis, the original EMFFD algorithm was modified to develop the Improved EMFFD algorithm.
 
+![Original EMFFD Confusion Matrix](Images/Algorithm_Results/Original_EMFFD_Confusion_Matrix.png)
+
 ## Improved EMFFD Algorithm
 
 The Improved EMFFD algorithm is a modified threshold-based fall detection algorithm developed as part of this project.
@@ -241,6 +248,8 @@ The peak gyroscope magnitude around the impact is considered to identify sudden 
 Post-impact stability is calculated using the standard deviation of acceleration magnitude after the impact.
 
 It is used to determine whether the person remains relatively stationary after the fall.
+
+![Improved EMFFD Flowchart](Images/System_Design/Improved_EMFFD_Flowchart.png)
 
 ## Threshold Optimization
 
@@ -302,6 +311,12 @@ The machine learning models and Improved EMFFD algorithm were evaluated using di
 
 The reported 94.41% accuracy represents the selected SisFall dataset evaluation and not real-time wearable hardware accuracy.
 
+![Improved EMFFD Performance](Images/Algorithm_Results/Improved_EMFFD_Performance.png)
+
+![Improved EMFFD Confusion Matrix](Images/Algorithm_Results/Improved_EMFFD_Confusion_Matrix.png)
+
+![Fall NoFall Feature Comparison](Images/Algorithm_Results/Fall_NoFall_Feature_Comparison.png)
+
 ## Hardware Components
 
 | Component | Purpose |
@@ -323,6 +338,8 @@ The MPU6050 continuously measures acceleration and angular velocity along the th
 The collected sensor values are converted into physical units and corrected using the calibration offsets.
 
 The processed sensor data is stored in a circular buffer and used to calculate the four Improved EMFFD motion parameters.
+
+![Circuit Diagram](Images/Hardware/Circuit_Diagram.png)
 
 ### Hardware Configuration
 
@@ -406,6 +423,12 @@ The NEO-6M GPS module communicates with the ESP32 using UART.
                           to Caregiver
 ```
 
+![System Architecture](Images/System_Design/System_Architecture.png)
+
+![Block Diagram](Images/System_Design/Block_Diagram.png)
+
+![System Flowchart](Images/System_Design/System_Flowchart.png)
+
 ## Indoor Fall Detection
 
 GPS signals may not be available or reliable in indoor environments.
@@ -431,6 +454,14 @@ If only the last known location is available, a warning is included in the emerg
 
 If no smartphone location is available, the fall notification can still be sent without location information.
 
+![Mobile App Interface](Images/Real_Time_Outputs/Mobile_App_Interface.png)
+
+![Mobile App Blocks](Images/Real_Time_Outputs/Mobile_App_Blocks.png)
+
+![Indoor Location Output](Images/Real_Time_Outputs/Indoor_Location_Output.png)
+
+![Indoor Telegram Alert](Images/Real_Time_Outputs/Indoor_Telegram_Alert.png)
+
 ## Outdoor Fall Detection
 
 The NEO-6M GPS module is used to obtain outdoor location information.
@@ -442,6 +473,10 @@ When a fall is detected, the ESP32 checks whether valid and recent GPS coordinat
 The latitude and longitude values are included in the Telegram emergency notification along with a Google Maps location link.
 
 If valid GPS coordinates are unavailable, the outdoor program can send a fall notification without GPS location information.
+
+![Outdoor GPS Output](Images/Real_Time_Outputs/Outdoor_GPS_Output.png)
+
+![Outdoor Telegram Alert](Images/Real_Time_Outputs/Outdoor_Telegram_Alert.png)
 
 ## Hybrid Indoor and Outdoor Fall Detection
 
@@ -457,6 +492,8 @@ The location selection follows the following approach:
 4. Send a fall notification without location information when neither location source is available.
 
 This approach allows the prototype to provide emergency notifications in both indoor and outdoor environments, depending on location and internet availability.
+
+![Hybrid Location Output](Images/Real_Time_Outputs/Hybrid_Location_Output.png)
 
 ## Telegram Emergency Notification
 
@@ -523,6 +560,14 @@ Outdoor GPS location and Telegram communication were verified using USB power.
 
 Reliable battery-only outdoor connectivity requires further verification.
 
+![Final Hardware Prototype](Images/Hardware/Final_Hardware_Prototype.png)
+
+![Real Time Fall Detection](Images/Real_Time_Outputs/Real_Time_Fall_Detection.png)
+
+![Fall NoFall Testing](Images/Real_Time_Outputs/Fall_NoFall_Testing.png)
+
+![Integrated System Demonstration](Images/Real_Time_Outputs/Integrated_System_Demonstration.png)
+
 ## Technologies and Tools Used
 
 ### Programming Languages
@@ -577,6 +622,30 @@ Reliable battery-only outdoor connectivity requires further verification.
 | Fall_Detection_Hybrid.ino | Final integrated indoor and outdoor fall detection program |
 
 The Arduino programs are organized under the Hardware directory.
+
+### Repository Structure
+
+```text
+.
+├── Configuration/
+│   └── Experimental/
+├── Hardware/
+├── Images/
+│   ├── Hardware/
+│   ├── System_Design/
+│   ├── Algorithm_Results/
+│   └── Real_Time_Outputs/
+├── ML_Experiments/
+│   └── Models/
+├── Mobile_App/
+├── Results/
+├── Sensor_Data/
+│   └── Processed/
+├── Elderly_Fall_Detection.ipynb
+└── README.md
+```
+
+The repository also contains configuration files, experimental ML models, the MIT App Inventor source, evaluation results and collected sensor data. Some notebook checkpoints and the original SisFall dataset must be obtained separately.
 
 ## Running the Project
 
